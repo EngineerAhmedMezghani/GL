@@ -1,0 +1,37 @@
+Project Structure: Stock Management Application
+================================================
+
+/src
+  /backend
+    /api
+      - auth.py (Authentication endpoints)
+      - pieces.py (Piece management endpoints)
+    /models
+      - user.py (User model)
+      - piece.py (Piece model)
+    /services
+      - auth_service.py (Authentication logic)
+      - piece_service.py (Piece management logic)
+    - main.py (Flask/FastAPI main app)
+    - config.py (Configuration)
+    - requirements.txt (Dependencies)
+  
+  /frontend
+    /components
+      - Login.jsx (Authentication component)
+      - PieceList.jsx (Display pieces)
+      - PieceForm.jsx (Add/Edit piece form)
+      - SearchBar.jsx (Search component)
+    /pages
+      - Dashboard.jsx (Main dashboard)
+      - Inventory.jsx (Inventory management)
+    - App.jsx (Main app component)
+    - index.jsx (Entry point)
+    - package.json (Dependencies)
+
+/database
+  - schema.sql (Database schema)
+
+/docs
+  - API_documentation.md
+  - User_guide.md
