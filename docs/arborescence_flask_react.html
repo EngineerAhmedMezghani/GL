@@ -1,0 +1,318 @@
+
+<style>
+  .tree-container { display: flex; gap: 24px; padding: 16px 0; flex-wrap: wrap; }
+  .tree-panel { flex: 1; min-width: 280px; }
+  .panel-title { font-size: 15px; font-weight: 500; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: var(--border-radius-md); }
+  .panel-title.backend  { background: #FAEEDA; color: #633806; }
+  .panel-title.frontend { background: #E6F1FB; color: #0C447C; }
+  .tree ul { list-style: none; padding: 0; margin: 0; }
+  .tree li { position: relative; padding-left: 20px; margin: 2px 0; }
+  .tree li::before { content: ''; position: absolute; left: 0; top: 10px; width: 14px; height: 1px; background: var(--color-border-secondary); }
+  .tree li::after { content: ''; position: absolute; left: 0; top: 0; width: 1px; height: 100%; background: var(--color-border-tertiary); }
+  .tree li:last-child::after { height: 11px; }
+  .tree-root { padding-left: 0 !important; }
+  .tree-root::before, .tree-root::after { display: none; }
+  .item { display: flex; align-items: center; gap: 6px; padding: 2px 4px; border-radius: 4px; font-size: 13px; line-height: 1.6; color: var(--color-text-primary); }
+  .item:hover { background: var(--color-background-secondary); }
+  .item .icon { font-size: 13px; flex-shrink: 0; width: 16px; text-align: center; }
+  .item .name { font-weight: 400; }
+  .item .name.folder { font-weight: 500; }
+  .badge { font-size: 10px; padding: 1px 5px; border-radius: 3px; margin-left: 4px; }
+  .badge-blue   { background: #B5D4F4; color: #0C447C; }
+  .badge-green  { background: #C0DD97; color: #27500A; }
+  .badge-amber  { background: #FAC775; color: #633806; }
+  .badge-purple { background: #CECBF6; color: #3C3489; }
+  .badge-coral  { background: #F5C4B3; color: #712B13; }
+  .badge-teal   { background: #9FE1CB; color: #085041; }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; padding: 10px 12px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); margin-top: 16px; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--color-text-secondary); }
+</style>
+
+<div class="tree-container">
+
+  <!-- BACKEND FLASK -->
+  <div class="tree-panel">
+    <div class="panel-title backend">🐍 Backend — Flask (Python)</div>
+    <div class="tree">
+      <ul>
+        <li class="tree-root">
+          <div class="item"><span class="icon">📁</span><span class="name folder">stock-backend/</span></div>
+          <ul>
+            <li><div class="item"><span class="icon">📄</span><span class="name">.env</span><span class="badge badge-amber">config</span></div></li>
+            <li><div class="item"><span class="icon">📄</span><span class="name">requirements.txt</span><span class="badge badge-amber">dépendances</span></div></li>
+            <li><div class="item"><span class="icon">📄</span><span class="name">run.py</span><span class="badge badge-blue">entrée</span></div></li>
+            <li><div class="item"><span class="icon">📄</span><span class="name">config.py</span></div></li>
+            <li>
+              <div class="item"><span class="icon">📁</span><span class="name folder">app/</span></div>
+              <ul>
+                <li><div class="item"><span class="icon">📄</span><span class="name">__init__.py</span><span class="badge badge-teal">factory</span></div></li>
+                <li><div class="item"><span class="icon">📄</span><span class="name">extensions.py</span></div></li>
+
+                <li>
+                  <div class="item"><span class="icon">📁</span><span class="name folder">models/</span></div>
+                  <ul>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">__init__.py</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">utilisateur.py</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">piece.py</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">categorie.py</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">stock.py</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">mouvement.py</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">alerte.py</span><span class="badge badge-coral">alertes</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">fournisseur.py</span></div></li>
+                  </ul>
+                </li>
+
+                <li>
+                  <div class="item"><span class="icon">📁</span><span class="name folder">routes/</span></div>
+                  <ul>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">__init__.py</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">auth.py</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">pieces.py</span><span class="badge badge-green">core</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">stocks.py</span><span class="badge badge-green">core</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">mouvements.py</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">alertes.py</span><span class="badge badge-coral">alertes</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">categories.py</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">fournisseurs.py</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">rapports.py</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">utilisateurs.py</span></div></li>
+                  </ul>
+                </li>
+
+                <li>
+                  <div class="item"><span class="icon">📁</span><span class="name folder">schemas/</span><span class="badge badge-purple">marshmallow</span></div>
+                  <ul>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">__init__.py</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">piece_schema.py</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">stock_schema.py</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">mouvement_schema.py</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">alerte_schema.py</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">utilisateur_schema.py</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">fournisseur_schema.py</span></div></li>
+                  </ul>
+                </li>
+
+                <li>
+                  <div class="item"><span class="icon">📁</span><span class="name folder">services/</span></div>
+                  <ul>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">alerte_service.py</span><span class="badge badge-coral">alertes</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">email_service.py</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">rapport_service.py</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">stock_service.py</span></div></li>
+                  </ul>
+                </li>
+
+                <li>
+                  <div class="item"><span class="icon">📁</span><span class="name folder">middlewares/</span></div>
+                  <ul>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">auth_middleware.py</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">role_required.py</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">error_handlers.py</span></div></li>
+                  </ul>
+                </li>
+
+                <li>
+                  <div class="item"><span class="icon">📁</span><span class="name folder">utils/</span></div>
+                  <ul>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">helpers.py</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">validators.py</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">constants.py</span></div></li>
+                  </ul>
+                </li>
+
+              </ul>
+            </li>
+
+            <li>
+              <div class="item"><span class="icon">📁</span><span class="name folder">migrations/</span><span class="badge badge-amber">Flask-Migrate</span></div>
+              <ul>
+                <li><div class="item"><span class="icon">📄</span><span class="name">env.py</span></div></li>
+                <li><div class="item"><span class="icon">📄</span><span class="name">versions/</span></div></li>
+              </ul>
+            </li>
+
+            <li>
+              <div class="item"><span class="icon">📁</span><span class="name folder">tests/</span></div>
+              <ul>
+                <li><div class="item"><span class="icon">📄</span><span class="name">test_pieces.py</span></div></li>
+                <li><div class="item"><span class="icon">📄</span><span class="name">test_alertes.py</span></div></li>
+                <li><div class="item"><span class="icon">📄</span><span class="name">test_auth.py</span></div></li>
+              </ul>
+            </li>
+
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FRONTEND REACT -->
+  <div class="tree-panel">
+    <div class="panel-title frontend">⚛️ Frontend — React + Axios</div>
+    <div class="tree">
+      <ul>
+        <li class="tree-root">
+          <div class="item"><span class="icon">📁</span><span class="name folder">stock-frontend/</span></div>
+          <ul>
+            <li><div class="item"><span class="icon">📄</span><span class="name">.env</span><span class="badge badge-amber">config</span></div></li>
+            <li><div class="item"><span class="icon">📄</span><span class="name">package.json</span></div></li>
+            <li><div class="item"><span class="icon">📄</span><span class="name">vite.config.js</span></div></li>
+            <li><div class="item"><span class="icon">📄</span><span class="name">index.html</span><span class="badge badge-blue">entrée</span></div></li>
+            <li>
+              <div class="item"><span class="icon">📁</span><span class="name folder">public/</span></div>
+              <ul>
+                <li><div class="item"><span class="icon">📄</span><span class="name">logo.svg</span></div></li>
+                <li><div class="item"><span class="icon">📄</span><span class="name">favicon.ico</span></div></li>
+              </ul>
+            </li>
+            <li>
+              <div class="item"><span class="icon">📁</span><span class="name folder">src/</span></div>
+              <ul>
+                <li><div class="item"><span class="icon">📄</span><span class="name">main.jsx</span></div></li>
+                <li><div class="item"><span class="icon">📄</span><span class="name">App.jsx</span></div></li>
+
+                <li>
+                  <div class="item"><span class="icon">📁</span><span class="name folder">api/</span><span class="badge badge-teal">axios</span></div>
+                  <ul>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">axiosInstance.js</span><span class="badge badge-blue">base</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">pieces.api.js</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">stocks.api.js</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">mouvements.api.js</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">alertes.api.js</span><span class="badge badge-coral">alertes</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">auth.api.js</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">categories.api.js</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">fournisseurs.api.js</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">rapports.api.js</span></div></li>
+                  </ul>
+                </li>
+
+                <li>
+                  <div class="item"><span class="icon">📁</span><span class="name folder">pages/</span><span class="badge badge-green">vues</span></div>
+                  <ul>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">Dashboard.jsx</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">Pieces.jsx</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">PieceDetail.jsx</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">Stocks.jsx</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">Mouvements.jsx</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">Alertes.jsx</span><span class="badge badge-coral">alertes</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">Fournisseurs.jsx</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">Rapports.jsx</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">Utilisateurs.jsx</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">Login.jsx</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">NotFound.jsx</span></div></li>
+                  </ul>
+                </li>
+
+                <li>
+                  <div class="item"><span class="icon">📁</span><span class="name folder">components/</span></div>
+                  <ul>
+                    <li>
+                      <div class="item"><span class="icon">📁</span><span class="name folder">layout/</span></div>
+                      <ul>
+                        <li><div class="item"><span class="icon">📄</span><span class="name">Sidebar.jsx</span></div></li>
+                        <li><div class="item"><span class="icon">📄</span><span class="name">Navbar.jsx</span></div></li>
+                        <li><div class="item"><span class="icon">📄</span><span class="name">MainLayout.jsx</span></div></li>
+                      </ul>
+                    </li>
+                    <li>
+                      <div class="item"><span class="icon">📁</span><span class="name folder">common/</span></div>
+                      <ul>
+                        <li><div class="item"><span class="icon">📄</span><span class="name">Table.jsx</span></div></li>
+                        <li><div class="item"><span class="icon">📄</span><span class="name">Modal.jsx</span></div></li>
+                        <li><div class="item"><span class="icon">📄</span><span class="name">Button.jsx</span></div></li>
+                        <li><div class="item"><span class="icon">📄</span><span class="name">Badge.jsx</span></div></li>
+                        <li><div class="item"><span class="icon">📄</span><span class="name">SearchBar.jsx</span></div></li>
+                        <li><div class="item"><span class="icon">📄</span><span class="name">Pagination.jsx</span></div></li>
+                        <li><div class="item"><span class="icon">📄</span><span class="name">Loader.jsx</span></div></li>
+                        <li><div class="item"><span class="icon">📄</span><span class="name">EmptyState.jsx</span></div></li>
+                      </ul>
+                    </li>
+                    <li>
+                      <div class="item"><span class="icon">📁</span><span class="name folder">dashboard/</span></div>
+                      <ul>
+                        <li><div class="item"><span class="icon">📄</span><span class="name">StatCard.jsx</span></div></li>
+                        <li><div class="item"><span class="icon">📄</span><span class="name">StockChart.jsx</span></div></li>
+                        <li><div class="item"><span class="icon">📄</span><span class="name">AlertesSummary.jsx</span><span class="badge badge-coral">alertes</span></div></li>
+                        <li><div class="item"><span class="icon">📄</span><span class="name">MouvementsRecents.jsx</span></div></li>
+                      </ul>
+                    </li>
+                    <li>
+                      <div class="item"><span class="icon">📁</span><span class="name folder">pieces/</span></div>
+                      <ul>
+                        <li><div class="item"><span class="icon">📄</span><span class="name">PieceForm.jsx</span></div></li>
+                        <li><div class="item"><span class="icon">📄</span><span class="name">PieceCard.jsx</span></div></li>
+                        <li><div class="item"><span class="icon">📄</span><span class="name">StockIndicator.jsx</span><span class="badge badge-coral">alertes</span></div></li>
+                      </ul>
+                    </li>
+                    <li>
+                      <div class="item"><span class="icon">📁</span><span class="name folder">alertes/</span></div>
+                      <ul>
+                        <li><div class="item"><span class="icon">📄</span><span class="name">AlerteBadge.jsx</span></div></li>
+                        <li><div class="item"><span class="icon">📄</span><span class="name">AlertePanel.jsx</span></div></li>
+                      </ul>
+                    </li>
+                  </ul>
+                </li>
+
+                <li>
+                  <div class="item"><span class="icon">📁</span><span class="name folder">hooks/</span></div>
+                  <ul>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">usePieces.js</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">useAlertes.js</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">useAuth.js</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">usePagination.js</span></div></li>
+                  </ul>
+                </li>
+
+                <li>
+                  <div class="item"><span class="icon">📁</span><span class="name folder">context/</span></div>
+                  <ul>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">AuthContext.jsx</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">AlerteContext.jsx</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">ThemeContext.jsx</span></div></li>
+                  </ul>
+                </li>
+
+                <li>
+                  <div class="item"><span class="icon">📁</span><span class="name folder">routes/</span></div>
+                  <ul>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">AppRouter.jsx</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">PrivateRoute.jsx</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">RoleRoute.jsx</span></div></li>
+                  </ul>
+                </li>
+
+                <li>
+                  <div class="item"><span class="icon">📁</span><span class="name folder">utils/</span></div>
+                  <ul>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">formatDate.js</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">formatNumber.js</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">stockStatus.js</span></div></li>
+                  </ul>
+                </li>
+
+                <li>
+                  <div class="item"><span class="icon">📁</span><span class="name folder">assets/</span></div>
+                  <ul>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">logo.svg</span></div></li>
+                    <li><div class="item"><span class="icon">📄</span><span class="name">index.css</span></div></li>
+                  </ul>
+                </li>
+
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+</div>
+
+<div class="legend">
+  <div class="legend-item"><span class="badge badge-blue">entrée</span> Point d'entrée principal</div>
+  <div class="legend-item"><span class="badge badge-green">core</span> Logique métier centrale</div>
+  <div class="legend-item"><span class="badge badge-coral">alertes</span> Système d'alerte stock</div>
+  <div class="legend-item"><span class="badge badge-amber">config</span> Configuration / env</div>
+  <div class="legend-item"><span class="badge badge-purple">marshmallow</span> Sérialisation / validation</div>
+  <div class="legend-item"><span class="badge badge-teal">flask / axios</span> Spécifique au framework</div>
+</div>
