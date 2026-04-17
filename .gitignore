@@ -32,3 +32,8 @@ __pycache__/
 # Misc
 *.tmp
 *.bak
+
+venv/
+.venv/
+__pycache__/
+*.pyc
