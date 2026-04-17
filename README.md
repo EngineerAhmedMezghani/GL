@@ -29,5 +29,5 @@ L'interface utilisateur permet aux utilisateurs de naviguer dans les stocks, voi
 ## 🛠️ Instructions de Démarrage
 
 Consultez les fichiers `README.md` dans chaque sous-répertoire pour plus d'informations.
-- [Documentation Backend](./stock-backend/README.md)
-- [Documentation Frontend](./stock-frontend/README.md)
+- [Documentation Backend](./docs/Backend.md)
+- [Documentation Frontend](./docs/Frontend.md)
